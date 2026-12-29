@@ -49,7 +49,7 @@ async function main() {
     let energyData = await getMeterHistory(config.prm, config.production);
 
     if (energyData.length === 0) {
-      const client = new LinkyClient(config.token, config.prm, config.production);
+      const client = new LinkyClient(config.clientId, config.clientSecret, config.prm, config.production);
       energyData = await client.getEnergyData(null);
     }
 
@@ -104,7 +104,7 @@ async function main() {
       debug('Everything is up-to-date, nothing to synchronize');
       return;
     }
-    const client = new LinkyClient(config.token, config.prm, config.production);
+    const client = new LinkyClient(config.clientId, config.clientSecret, config.prm, config.production);
     const firstDay = dayjs(lastStatistic.start).add(1, 'day');
     const energyData = await client.getEnergyData(firstDay);
 

@@ -7,10 +7,10 @@ export class LinkyClient {
   private session: Session;
   public prm: string;
   public isProduction: boolean;
-  constructor(token: string, prm: string, isProduction: boolean) {
+  constructor(clientId: string, clientSecret: string, prm: string, isProduction: boolean) {
     this.prm = prm;
     this.isProduction = isProduction;
-    this.session = new Session(token, prm);
+    this.session = new Session(clientId, clientSecret, prm);
     this.session.userAgent = 'ha-linky/1.9.0';
   }
 
@@ -64,6 +64,7 @@ export class LinkyClient {
         const dailyData = this.isProduction
           ? await this.session.getDailyProduction(from, to)
           : await this.session.getDailyConsumption(from, to);
+
         history.unshift(formatDailyData(extractLinkyPoints(dailyData)));
         debug(`Successfully retrieved daily ${keyword} data from ${from} to ${to}`);
         offset += interval;

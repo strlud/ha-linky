@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 
 export type MeterConfig = {
   prm: string;
-  token: string;
+
+  clientId: string;
+  clientSecret: string;
   name: string;
   action: 'sync' | 'reset';
   production: boolean;
@@ -34,10 +36,11 @@ export function getUserConfig(): UserConfig {
 
   if (parsed.meters && Array.isArray(parsed.meters) && parsed.meters.length > 0) {
     for (const meter of parsed.meters) {
-      if (meter.prm && meter.token) {
+      if (meter.prm && meter.clientId && meter.clientSecret) {
         const resultMeter: MeterConfig = {
           prm: meter.prm.toString(),
-          token: meter.token,
+          clientId: meter.clientId,
+          clientSecret: meter.clientSecret,
           name: meter.name || 'Linky',
           action: meter.action === 'reset' ? 'reset' : 'sync',
           production: meter.production === true,

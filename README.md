@@ -296,14 +296,16 @@ Créez ensuite un fichier nommé `options.json`, au format suivant, puis suivez 
   "meters": [
     {
       "prm": "",
-      "token": "",
+      "clientId": "",
+      "clientSecret": "",
       "name": "Linky consumption",
       "action": "sync",
       "production": false
     },
     {
       "prm": "",
-      "token": "",
+      "clientId": "",
+      "clientSecret": "",
       "name": "Linky production",
       "action": "sync",
       "production": true
@@ -322,7 +324,8 @@ Vous pouvez désormais lancer l'image Docker de HA Linky avec la commande `docke
 Dans les deux cas, remplacez :
 
 - `<options-folder>` par le **dossier** contenant le fichier `options.json`
-- `<jeton>` par le jeton d'accès longue durée que vous avez créé juste avant **dans Home Assistant**
+- `<clientId>` par le **client Id** sur votre espace [**My Electrical Data**](https://myelectricaldata.fr/settings)
+- `<clientSecret>` par le **client secret** sur votre espace [**My Electrical Data**](https://myelectricaldata.fr/settings)
 - `<ha-ip>` par l'**IP** de votre instance Home assistant (avec le port si nécessaire)
 - `<timezone>` par votre timezone (ex. Europe/Paris), si votre système est configuré différement
 

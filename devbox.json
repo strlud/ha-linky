@@ -1,5 +1,5 @@
 {
-  "packages": ["nodejs@18"],
+  "packages": ["nodejs@24"],
   "shell": {
     "init_hook": ["npm ci"],
     "scripts": {
